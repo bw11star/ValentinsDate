@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eine kleine Frage 💘</title>
+  <style>
+    :root { --bg1:#fff1f7; --bg2:#f2fbff; --text:#1f2937; }
+    body{
+      margin:0; min-height:100vh;
+      display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+    }
+    .card{
+      width:min(560px, 92vw);
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+      text-align:center;
+      backdrop-filter: blur(6px);
+    }
+    h1{ margin:0 0 8px; font-size: 28px; }
+    p{ margin: 10px 0 18px; font-size: 16px; line-height: 1.4; }
+    .btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    button{
+      border:0; border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+    button:active{ transform: translateY(1px); box-shadow: 0 7px 14px rgba(0,0,0,0.10); }
+    #yes{ background: #22c55e; color:white; }
+    #no{ background: #e5e7eb; color:#111827; }
+    .small{ font-size: 12px; opacity: .7; margin-top: 14px; }
+    .hidden{ display:none; }
+    .heart{ font-size: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="stage-question">
+      <div class="heart">💘</div>
+      <h1>Eine kurze Frage…</h1>
+      <p>
+        Willst du am <strong>Valentinstag</strong> mit mir auf ein Date gehen?
+      </p>
+      <div class="btns">
+        <button id="yes">Ja, sehr gern 😍</button>
+        <button id="no">Hmm… sag nochmal 😅</button>
+      </div>
+      <div class="small">PS: Du bist mein Lieblingsmensch.</div>
+    </div>
+
+    <div id="stage-yes" class="hidden">
+      <div class="heart">🎉💐</div>
+      <h1>Yesss! 🥰</h1>
+      <p>
+        Dann ist es offiziell: <strong>Valentinstags-Date</strong> steht. <br/>
+        Ich freu mich riesig auf dich.
+      </p>
+      <p class="small">Screenshot mir das als Beweis 😄</p>
+    </div>
+
+    <div id="stage-no" class="hidden">
+      <div class="heart">😄</div>
+      <h1>Unzulässige Antwort</h1>
+      <p>
+        Ich akzeptiere nur „Ja“ – bitte erneut versuchen. 😉
+      </p>
+      <div class="btns">
+        <button id="back">Ok ok, zurück 😅</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const q = document.getElementById("stage-question");
+    const yesStage = document.getElementById("stage-yes");
+    const noStage = document.getElementById("stage-no");
+
+    document.getElementById("yes").addEventListener("click", () => {
+      q.classList.add("hidden");
+      noStage.classList.add("hidden");
+      yesStage.classList.remove("hidden");
+      // kleines Konfetti-Light: nur Emojis, kein externes Zeug
+      document.title = "Sie hat Ja gesagt 💘";
+    });
+
+    document.getElementById("no").addEventListener("click", () => {
+      q.classList.add("hidden");
+      yesStage.classList.add("hidden");
+      noStage.classList.remove("hidden");
+    });
+
+    document.getElementById("back").addEventListener("click", () => {
+      noStage.classList.add("hidden");
+      yesStage.classList.add("hidden");
+      q.classList.remove("hidden");
+      document.title = "Eine kleine Frage 💘";
+    });
+  </script>
+</body>
+</html>
